@@ -44,8 +44,8 @@ export const resources: readonly Resource[] = [
     name: "CultureFinetuneSteerMLLM",
     href: links.trainingCode,
     description:
-      "Training for the CultureLLM, SimLLCultureDist and SubPOP adapters that " +
-      "the evaluation reads.",
+      "Trains the CultureLLM, SimLLCultureDist and SubPOP models that the " +
+      "evaluation scores.",
   },
   {
     kind: "Package",
@@ -67,12 +67,12 @@ export const resources: readonly Resource[] = [
       "4.0. Access is granted on request.",
   },
   {
-    kind: "Adapters",
+    kind: "Fine-tuned LLM weights",
     host: "Hugging Face",
     name: "Culture-Steering-MLLM-Collection",
-    href: links.adapters,
+    href: links.weights,
     description:
-      "LoRA adapters that tune six models toward ten cultures, German and " +
+      "LoRA weights that tune six models toward ten cultures, German and " +
       "Mexican among them.",
   },
 ];

@@ -139,7 +139,7 @@ const actions = [
   { badge: <GitHubIcon />, label: "Code", href: links.evaluationCode },
   { badge: <GitHubIcon />, label: "Package", href: links.packageCode },
   { badge: "🤗", label: "Dataset", href: links.dataset },
-  { badge: "🤗", label: "Adapters", href: links.adapters },
+  { badge: "🤗", label: "Fine-Tuned LLM Weights", href: links.weights },
 ];
 
 function external(href: string) {

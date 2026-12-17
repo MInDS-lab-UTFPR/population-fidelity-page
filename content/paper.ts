@@ -44,7 +44,7 @@ export const links = {
   packageCode: "https://github.com/neemiasbsilva/popfidelity",
   dataset:
     "https://huggingface.co/datasets/MInDS-lab-UTFPR/TowardsSociallyGroundedAISafety",
-  adapters:
+  weights:
     "https://huggingface.co/MInDS-lab-UTFPR/Culture-Steering-MLLM-Collection",
 };
 

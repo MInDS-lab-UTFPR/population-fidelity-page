@@ -11,7 +11,7 @@ Representativeness in LLMs,”** accepted at
 - Fine-tuning code: <https://github.com/neemiasbsilva/CultureFinetuneSteerMLLM>
 - Package: <https://github.com/neemiasbsilva/popfidelity>
 - Dataset: <https://huggingface.co/datasets/MInDS-lab-UTFPR/TowardsSociallyGroundedAISafety>
-- Adapters: <https://huggingface.co/MInDS-lab-UTFPR/Culture-Steering-MLLM-Collection>
+- Fine-tuned LLM weights: <https://huggingface.co/MInDS-lab-UTFPR/Culture-Steering-MLLM-Collection>
 
 ## Project layout
 
