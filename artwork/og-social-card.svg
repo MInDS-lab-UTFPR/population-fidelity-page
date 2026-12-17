@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>Social preview for Population Fidelity</title>
+  <desc>The ICLR mark and the venue above the paper's title and its stylized example of a survey and four models.</desc>
+  <defs>
+    <linearGradient id="strip">
+      <stop offset="0" stop-color="#58c9ed"/>
+      <stop offset=".5" stop-color="#60c332"/>
+      <stop offset="1" stop-color="#cae31c"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect width="1200" height="10" fill="url(#strip)"/>
+
+  <image x="488" y="34" width="72" height="60" xlink:href="public/iclr-mark.svg"/>
+  <text x="576" y="75" fill="#35414d" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="1.5">ICLR 2027</text>
+
+  <g font-family="Georgia, Times New Roman, serif" text-anchor="middle">
+    <text x="600" y="168" fill="#35414d" font-size="64" letter-spacing="-1.9">Population Fidelity</text>
+    <text x="600" y="221" fill="#255f04" font-size="39" letter-spacing="-0.8">Evaluating Population Representativeness in LLMs</text>
+  </g>
+
+  <image x="46" y="268" width="1108" height="322.3" xlink:href="public/paper/figure-1-stylized-example.svg"/>
+</svg>
