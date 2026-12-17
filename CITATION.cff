@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper using the metadata below."
+title: "Population Fidelity: Evaluating Population Representativeness in LLMs"
+type: software
+authors:
+  - family-names: "da Silva"
+    given-names: "Neemias B."
+  - family-names: "Lukk"
+    given-names: "Martin"
+  - family-names: "Sutani"
+    given-names: "Ali"
+  - family-names: "Moturu"
+    given-names: "Abhishek"
+  - family-names: "Yang"
+    given-names: "Harris"
+  - family-names: "Silver"
+    given-names: "Daniel"
+  - family-names: "Ratto"
+    given-names: "Matt"
+  - family-names: "Silva"
+    given-names: "Thiago H."
+version: "arXiv:2609.36253v1"
+date-released: 2026-09-28
+doi: "10.48550/arXiv.2609.36253"
+url: "https://arxiv.org/abs/2609.36253"
+preferred-citation:
+  type: conference-paper
+  title: "Population Fidelity: Evaluating Population Representativeness in LLMs"
+  authors:
+    - family-names: "da Silva"
+      given-names: "Neemias B."
+    - family-names: "Lukk"
+      given-names: "Martin"
+    - family-names: "Sutani"
+      given-names: "Ali"
+    - family-names: "Moturu"
+      given-names: "Abhishek"
+    - family-names: "Yang"
+      given-names: "Harris"
+    - family-names: "Silver"
+      given-names: "Daniel"
+    - family-names: "Ratto"
+      given-names: "Matt"
+    - family-names: "Silva"
+      given-names: "Thiago H."
+  collection-title: "The Fifteenth International Conference on Learning Representations"
+  conference:
+    name: "ICLR 2027"
+  year: 2027
+  url: "https://arxiv.org/abs/2609.36253"

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://minds-lab-utfpr.github.io/population-fidelity-page/sitemap.xml
