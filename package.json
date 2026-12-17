@@ -1,0 +1,43 @@
+{
+  "name": "population-fidelity-page",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "vinext dev",
+    "build": "vinext build",
+    "start": "vinext start",
+    "test": "GITHUB_PAGES=true npm run build && node --test \"tests/*.test.mjs\"",
+    "verify:pages": "node scripts/verify-pages-assets.mjs dist/client https://minds-lab-utfpr.github.io/population-fidelity-page/",
+    "figures": "node scripts/build-figures.mjs",
+    "artwork": "node scripts/build-artwork.mjs",
+    "numbers": "node scripts/check-numbers.mjs",
+    "lint": "eslint . && vinext typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.4",
+    "@next/eslint-plugin-next": "16.5.3",
+    "@types/node": "22.19.19",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "@vitejs/plugin-rsc": "0.5.41",
+    "eslint": "9.39.4",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "react-server-dom-webpack": "19.3.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0",
+    "vinext": "1.4.9",
+    "vite": "8.4.4"
+  }
+}
