@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const evaluationRepo = resolve(
-  process.argv[2] ?? join(root, "..", "TowardsSociallyGroundedAISafety"),
+  process.argv[2] ?? join(root, "..", "LLM-population-fidelity"),
 );
 const outputDir = join(root, "public", "paper");
 

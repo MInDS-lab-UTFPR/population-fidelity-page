@@ -16,7 +16,7 @@ import {
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const tables = join(
-  resolve(process.argv[2] ?? join(root, "..", "TowardsSociallyGroundedAISafety")),
+  resolve(process.argv[2] ?? join(root, "..", "LLM-population-fidelity")),
   "outputs",
   "culture",
 );

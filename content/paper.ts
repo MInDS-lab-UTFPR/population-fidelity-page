@@ -43,7 +43,7 @@ export const links = {
   trainingCode: "https://github.com/neemiasbsilva/CultureFinetuneSteerMLLM",
   packageCode: "https://github.com/neemiasbsilva/popfidelity",
   dataset:
-    "https://huggingface.co/datasets/MInDS-lab-UTFPR/TowardsSociallyGroundedAISafety",
+    "https://huggingface.co/datasets/MInDS-lab-UTFPR/LLM-population-fidelity",
   weights:
     "https://huggingface.co/MInDS-lab-UTFPR/Culture-Steering-MLLM-Collection",
 };

@@ -84,7 +84,7 @@ test("links every release of the paper", () => {
     "https://github.com/CriticalMaking/LLM-population-fidelity",
     "https://github.com/neemiasbsilva/CultureFinetuneSteerMLLM",
     "https://github.com/neemiasbsilva/popfidelity",
-    "https://huggingface.co/datasets/MInDS-lab-UTFPR/TowardsSociallyGroundedAISafety",
+    "https://huggingface.co/datasets/MInDS-lab-UTFPR/LLM-population-fidelity",
     "https://huggingface.co/MInDS-lab-UTFPR/Culture-Steering-MLLM-Collection",
   ]) {
     assert.ok(html.includes(`href="${href}"`), href);

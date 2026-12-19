@@ -60,7 +60,7 @@ export const resources: readonly Resource[] = [
   {
     kind: "Dataset",
     host: "Hugging Face",
-    name: "TowardsSociallyGroundedAISafety",
+    name: "LLM-population-fidelity",
     href: links.dataset,
     description:
       "The result tables and the raw model answers behind them, under CC BY " +
