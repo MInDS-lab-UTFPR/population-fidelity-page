@@ -43,6 +43,25 @@ export const worldValuesSurvey: PaperFigure = {
     "scale, and the Population Fidelity Score falls in between.",
 };
 
+export const proprietaryModels: PaperFigure = {
+  src: "paper/proprietary-models.svg",
+  width: 836.4,
+  height: 1081.52,
+  phone: {
+    src: "paper/proprietary-models-phone.svg",
+    width: 526,
+    height: 722,
+  },
+  alt:
+    "Dot plot comparing the archived GPT-3 answers with GPT-5.6 Terra on " +
+    "happiness, political ideology, religious attendance and social trust, " +
+    "over all cells and within 30 demographic levels of country, survey " +
+    "wave, sex, age band, education, employment and marital status. On " +
+    "religious attendance GPT-3’s Population Fidelity Score never exceeds " +
+    "0.29, while Terra’s lies between 0.27 and 0.77. Center alignment of " +
+    "both models stays above 0.5 on every question.",
+};
+
 export const generalSocialSurvey: PaperFigure = {
   src: "paper/general-social-survey.svg",
   width: 1059.6,

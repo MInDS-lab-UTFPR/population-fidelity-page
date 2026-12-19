@@ -104,6 +104,18 @@ test("reports the components as the paper does", () => {
   );
 });
 
+test("compares the proprietary models as the paper does", () => {
+  const rows = tableRows("Proprietary models by question");
+  assert.deepEqual(rows[0], ["Question", "GPT-3, archived", "GPT-5.6 Terra"]);
+  assert.deepEqual(rows.slice(1), [
+    ["Happiness", "0.245", "0.373"],
+    ["Political ideology", "0.302", "0.270"],
+    ["Religious attendance", "0.000", "0.726"],
+    ["Social trust", "0.221", "0.416"],
+  ]);
+  assert.match(visibleText(), /descriptive, not controlled/);
+});
+
 test("reports the fine-tuning changes as the paper does", () => {
   const rows = tableRows("Change after fine-tuning").slice(1);
   assert.deepEqual(
@@ -169,7 +181,7 @@ test("keeps every copy of the citation in step", async () => {
 
 test("ships each figure with a phone layout and alternative text", async () => {
   const figures = [...html.matchAll(/<picture>(.*?)<\/picture>/gs)];
-  assert.equal(figures.length, 3);
+  assert.equal(figures.length, 4);
 
   for (const [, figure] of figures) {
     const alt = figure.match(/alt="([^"]+)"/)[1];

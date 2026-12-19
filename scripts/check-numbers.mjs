@@ -9,6 +9,8 @@ import {
   componentRows,
   fineTuningFindings,
   fineTuningRows,
+  proprietaryFindings,
+  proprietaryRows,
   studyNumbers,
 } from "../content/results.ts";
 
@@ -110,6 +112,44 @@ mentions(
   componentFindings[2],
   `${new Set(levels.map((row) => `${row.group} ${row.level}`)).size} demographic levels`,
   `${grouped(count(levels, (row) => row.binding_term === "structure"))} of ${grouped(levels.length)}`,
+);
+
+const fullText = (row) => row.mode === "fa";
+const sameScope = (a) => (b) =>
+  a.question === b.question && a.group === b.group && a.level === b.level;
+const terra = groups.filter((row) => row.model_key === "terra" && fullText(row));
+const archived = read("population_fidelity_archived").filter(
+  (row) => row.series === "GPT-3 archived" && fullText(row),
+);
+const paired = terra.map((row) => [row, archived.find(sameScope(row))]);
+const higher = (pairs, column) =>
+  count(pairs, ([newer, older]) => Number(newer[column]) > Number(older[column]));
+const overall = paired.filter(([row]) => everyCell(row));
+const withinLevels = paired.filter(([row]) => !everyCell(row));
+
+["d_happy", "d_polpos", "d_religiousp", "d_trust"].forEach((variable, i) => {
+  const { question, archived: older, terra: newer } = proprietaryRows[i];
+  const [scored, reference] = overall.find(([row]) => row.question === variable);
+  expect(`${question}, GPT-3`, older, Number(reference.pfs).toFixed(3));
+  expect(`${question}, GPT-5.6 Terra`, newer, Number(scored.pfs).toFixed(3));
+});
+mentions(
+  "Proprietary models",
+  proprietaryFindings[0],
+  `${words[higher(overall, "pfs")].toLowerCase()} of the ${words[overall.length].toLowerCase()}`,
+);
+mentions(
+  "Proprietary models",
+  proprietaryFindings[1],
+  `${new Set(withinLevels.map(([row]) => `${row.group} ${row.level}`)).size} demographic levels`,
+  `structure in ${higher(withinLevels, "score_structure")} of the ${withinLevels.length}`,
+  `PFS in ${higher(withinLevels, "pfs")}`,
+);
+mentions(
+  "Proprietary models",
+  proprietaryFindings[2],
+  `${higher(withinLevels, "score_center")} of the ${withinLevels.length}`,
+  `adaptability in ${higher(withinLevels, "score_dispersion")}`,
 );
 
 const comparisons = [

@@ -23,7 +23,7 @@ export const arxivId = "2609.36253";
 
 export const submittedOn = "2026-09-28";
 
-export const updatedOn = "2026-12-17";
+export const updatedOn = "2026-12-19";
 
 export const siteUrl =
   "https://minds-lab-utfpr.github.io/population-fidelity-page/";

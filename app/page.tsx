@@ -3,6 +3,7 @@ import { CitationBlock } from "./CitationBlock";
 import { PaperFigure } from "./PaperFigure";
 import {
   generalSocialSurvey,
+  proprietaryModels,
   stylizedExample,
   worldValuesSurvey,
 } from "@/content/figures";
@@ -31,6 +32,8 @@ import {
   componentRows,
   fineTuningFindings,
   fineTuningRows,
+  proprietaryFindings,
+  proprietaryRows,
   studyNumbers,
   type Finding,
 } from "@/content/results";
@@ -144,6 +147,10 @@ const actions = [
 
 function external(href: string) {
   return href.startsWith("#") ? {} : { target: "_blank", rel: "noreferrer" };
+}
+
+function lowerOf(score: string, other: string) {
+  return Number(score) < Number(other) ? "lower" : undefined;
 }
 
 function Reference({ work }: { work: { name: string; href: string } }) {
@@ -339,6 +346,84 @@ export default function Home() {
               </span>
             </PaperFigure>
           </div>
+
+          <div className="content-wide results-block" id="proprietary">
+            <div className="section-intro">
+              <h3 className="subsection-title">
+                Proprietary models: GPT-3 and{" "}
+                <span className="nowrap">GPT-5.6 Terra</span>
+              </h3>
+              <p>
+                The Machine Bias study (
+                <Reference work={relatedWork.machineBias} />) published the
+                answers that GPT-3 (davinci-002) gave in full text to the same
+                four questions. Scored with the same metrics, they set an
+                earlier proprietary model beside{" "}
+                <span className="nowrap">GPT-5.6 Terra</span> as released. The
+                newer model more often recovers how the groups differ from one
+                another, without consistently improving the size of those
+                differences or the match with the survey’s average answers.
+              </p>
+            </div>
+
+            <div
+              className="score-table"
+              role="region"
+              aria-label="Proprietary models by question"
+              tabIndex={0}
+            >
+              <table>
+                <caption>
+                  Population Fidelity Score by question, World Values Survey,
+                  full-text answers
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Question</th>
+                    <th scope="col">GPT-3, archived</th>
+                    <th scope="col">GPT-5.6 Terra</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {proprietaryRows.map(({ question, archived, terra }) => (
+                    <tr key={question}>
+                      <th scope="row">{question}</th>
+                      <td className={lowerOf(archived, terra)}>{archived}</td>
+                      <td className={lowerOf(terra, archived)}>{terra}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <Findings findings={proprietaryFindings} />
+
+            <p className="section-note">
+              The comparison is descriptive, not controlled. The two models
+              differ in vintage, post-training, interface and generation
+              procedure, so a difference cannot be attributed to any one of
+              them.
+            </p>
+
+            <PaperFigure
+              figure={proprietaryModels}
+              className="results-figure portrait-figure"
+            >
+              <strong>GPT-3 and GPT-5.6 Terra by demographic level.</strong>{" "}
+              Blue circles are the archived GPT-3 answers and green triangles
+              GPT-5.6 Terra as released, both in full text. The first column
+              scores every cell and each of the others the cells of one level.{" "}
+              <span className="wide-only">
+                For each question the upper row is PFS and the lower row center
+                alignment.
+              </span>
+              <span className="phone-only">
+                The upper rows are PFS on happiness and the lower rows center
+                alignment. The paper adds political ideology, religious
+                attendance and social trust.
+              </span>
+            </PaperFigure>
+          </div>
         </section>
 
         <section
@@ -468,7 +553,7 @@ export default function Home() {
               probabilities and from sampled full answers.
             </p>
 
-            <h3 className="score-title">How the score is built</h3>
+            <h3 className="subsection-title">How the score is built</h3>
             <dl className="score-definitions">
               <div>
                 <dt>

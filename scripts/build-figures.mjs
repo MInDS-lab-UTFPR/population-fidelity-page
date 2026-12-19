@@ -113,6 +113,22 @@ const figures = [
       ],
     },
   },
+  {
+    name: "proprietary-models",
+    source: "figures/fidelity/fig_fidelity_subgroups_proprietary_questions.pdf",
+    phone: {
+      width: 526,
+      height: 722,
+      crops: [
+        { from: [0, 0, 526, 250], to: [0, 0] },
+        { from: [0, 964, 526, 82], to: [0, 250] },
+        { from: [0, 0, 86, 250], to: [0, 344] },
+        { from: [526, 0, 310.4, 250], to: [86, 344] },
+        { from: [526, 964, 310.4, 82], to: [86, 594] },
+        { from: [112, 1048, 378, 24], to: [74, 686] },
+      ],
+    },
+  },
 ];
 
 function convert(source) {

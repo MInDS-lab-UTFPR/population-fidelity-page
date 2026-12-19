@@ -55,6 +55,41 @@ export const componentFindings: readonly Finding[] = [
   },
 ];
 
+export type ProprietaryRow = {
+  question: string;
+  archived: string;
+  terra: string;
+};
+
+export const proprietaryRows: readonly ProprietaryRow[] = [
+  { question: "Happiness", archived: "0.245", terra: "0.373" },
+  { question: "Political ideology", archived: "0.302", terra: "0.270" },
+  { question: "Religious attendance", archived: "0.000", terra: "0.726" },
+  { question: "Social trust", archived: "0.221", terra: "0.416" },
+];
+
+export const proprietaryFindings: readonly Finding[] = [
+  {
+    claim: "The newer model recovers more of the pattern.",
+    detail:
+      "GPT-5.6 Terra has the higher PFS on three of the four questions. The " +
+      "largest difference is in structure, higher on three questions and " +
+      "nearly unchanged on political ideology.",
+  },
+  {
+    claim: "The gain holds inside subgroups.",
+    detail:
+      "Rescored within 30 demographic levels on each question, Terra has the " +
+      "higher structure in 112 of the 120 comparisons and the higher PFS in 92.",
+  },
+  {
+    claim: "The average and the spread do not follow.",
+    detail:
+      "Its center alignment is higher in only 54 of the 120, and its " +
+      "adaptability in 25.",
+  },
+];
+
 export type FineTuningRow = {
   method: string;
   target: string;
